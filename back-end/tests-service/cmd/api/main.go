@@ -15,7 +15,7 @@ import (
 const (
 	webPort       = "80"
 	MongoUser     = "admin"
-	MongoPassword = "onemaytest"
+	MongoPassword = "omtest"
 	mongoURL      = "mongodb://mongodb:27017/"
 )
 

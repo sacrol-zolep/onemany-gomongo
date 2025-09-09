@@ -5,7 +5,7 @@ services:
       dockerfile: ./../tests-service/tests-service.dockerfile
     restart: always
     ports:
-      - 8080:8081
+      - 8080:80
     deploy:
       mode: replicated
       replicas: 1
@@ -17,10 +17,10 @@ services:
       - 27017:27017
     environment:
       - MONGO_INITDB_ROOT_USERNAME=admin
-      - MONGO_INITDB_ROOT_PASSWORD=onemanytest
+      - MONGO_INITDB_ROOT_PASSWORD=omtest
     volumes:
-      - mongodb_data:/data/db
+      - mongodb_dt:/data/db
 
 volumes:
-  mongodb_data:
+  mongodb_dt:
     driver: local
