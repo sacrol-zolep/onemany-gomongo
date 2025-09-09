@@ -1,0 +1,26 @@
+services:
+  docker-composeservice:
+    build:
+      context: ./../back-end/tests-service
+      dockerfile: ./../tests-service/tests-service.dockerfile
+    restart: always
+    ports:
+      - 8080:8081
+    deploy:
+      mode: replicated
+      replicas: 1
+  
+  mongodb:
+    image: mongodb/mongodb-community-server
+    container_name: mongodb
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=onemanytest
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
+    driver: local
